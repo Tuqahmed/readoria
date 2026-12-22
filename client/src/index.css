@@ -1,0 +1,21 @@
+:root {
+  --primary: #682C3A;
+  --background: #F6F0E7;
+  --surface: #FFFCF7;
+  --text: #33272A;
+  --muted: #897C75;
+  --border: #E6DCD0;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--primary);
+}
