@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 import { BrowserRouter, Routes, Route, NavLink } from "react-router"
-import { House, Library as LibraryIcon, LogOut } from "lucide-react"
+import { House, Library as LibraryIcon, LogOut, Settings as SettingsIcon } from "lucide-react"
 import { supabase } from "./supabase"
 import AuthForm from "./components/AuthForm"
 import Home from "./pages/Home"
 import Library from "./pages/Library"
+import Settings from "./pages/Settings"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -23,6 +24,7 @@ function App() {
       <nav>
         <NavLink to="/"><House size={18} /> Home</NavLink>
         <NavLink to="/library"><LibraryIcon size={18} /> My Library</NavLink>
+        <NavLink to="/settings"><SettingsIcon size={18} /> Settings</NavLink>
         <button onClick={() => supabase.auth.signOut()}>
           <LogOut size={18} /> Log out
         </button>
@@ -31,6 +33,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home email={session.user.email} />} />
           <Route path="/library" element={<Library />} />
+          <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>
     </BrowserRouter>

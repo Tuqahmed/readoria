@@ -7,6 +7,16 @@
   --border: #E6DCD0;
 }
 
+:root[data-theme="dark"] {
+  --primary: #C18A94;
+  --background: #241D20;
+  --surface: #30272B;
+  --text: #F0E7DD;
+  --muted: #B0A09B;
+  --border: #493B40;
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   padding: 40px;
@@ -18,6 +28,46 @@ body {
 h1 {
   font-family: "Cormorant Garamond", serif;
   color: var(--primary);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  padding: 10px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--surface);
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 150ms;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 nav {
