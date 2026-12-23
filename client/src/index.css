@@ -19,3 +19,28 @@ h1 {
   font-family: "Cormorant Garamond", serif;
   color: var(--primary);
 }
+
+.shelf {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 24px;
+}
+
+.shelf img,
+.no-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.no-cover {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}

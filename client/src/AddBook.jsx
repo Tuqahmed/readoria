@@ -1,48 +1,80 @@
 import { useState } from "react";
 import { supabase } from "./supabase";
+import BookSearch from "./BookSearch";
 
 const spiceLabels = ["No Spice", "Mild", "A Little Heat", "Moderate", "Spicy", "Very Spicy"]
 const stars = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
 
 function AddBook({ onAdded }) {
     const [message, setMessage] = useState("")
+    const [picked, setPicked] = useState(null)
 
     async function handleSubmit(e) {
         e.preventDefault()
         const form = e.target
         const values = Object.fromEntries(new FormData(form))
 
-        const { error } = await supabase.from("books").insert({
-            title: values.title,
-            author: values.author,
-            star_rating: values.stars || null,
-            spice_rating: values.spice || null
-        })
+        const { data: book, error } = await supabase.from("books")
+            .insert({ title: values.title, author: values.author, page_count: values.pages || null, cover_url: picked?.cover || null })
+            .select().single()
+        if (error) return setMessage(error.message)
 
-        if (error) {
-            setMessage(error.message)
-        } else {
-            setMessage("Book added!")
-            form.reset()
-            onAdded()
+        const { error: copyError } = await supabase.from("user_books").insert({
+            book_id: book.id,
+            star_rating: values.stars || null,
+            spice_rating: values.spice || null,
+            status: values.status,
+            current_page: values.currentPage || null
+        })
+        if (copyError) {
+            await supabase.from("books").delete().eq("id", book.id)
+            return setMessage(copyError.message)
         }
+
+        if (values.started || values.finished) {
+            const { error: readError } = await supabase.from("reading_instances").insert({
+                book_id: book.id,
+                started_on: values.started || null,
+                finished_on: values.finished || null
+            })
+            if (readError) return setMessage("Book saved, but not dates: " + readError.message)
+        }
+
+        setMessage("Book added!")
+        form.reset()
+        setPicked(null)
+        onAdded()
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <input name="title" placeholder="Title" required />
-            <input name="author" placeholder="Author" />
-            <select name="stars">
-                <option value="">No star rating</option>
-                {stars.map((n) => <option key={n} value={n}>{n} stars</option>)}
-            </select>
-            <select name="spice">
-                <option value="">Spice unrated</option>
-                {spiceLabels.map((label, i) => <option key={label} value={i}>{i}: {label}</option>)}
-            </select>
-            <button>Add book</button>
-            <p>{message}</p>
-        </form>
+        <>
+            <BookSearch onPick={setPicked} />
+            <form key={picked?.key} onSubmit={handleSubmit}>
+                <input name="title" placeholder="Title" required defaultValue={picked?.title} />
+                <input name="author" placeholder="Author" defaultValue={picked?.author} />
+                <select name="stars">
+                    <option value="">No star rating</option>
+                    {stars.map((n) => <option key={n} value={n}>{n} stars</option>)}
+                </select>
+                <select name="spice">
+                    <option value="">Spice unrated</option>
+                    {spiceLabels.map((label, i) => <option key={label} value={i}>{i}: {label}</option>)}
+                </select>
+                <input name="pages" type="number" min="1" placeholder="Total pages" defaultValue={picked?.pages} />
+                <input name="currentPage" type="number" min="0" placeholder="Current page" />
+                <select name="status">
+                    <option value="want_to_read">Want to Read</option>
+                    <option value="currently_reading">Currently Reading</option>
+                    <option value="read">Read</option>
+                    <option value="dnf">DNF</option>
+                    <option value="on_hold">On Hold</option>
+                </select>
+                <label>Started <input name="started" type="date" /></label>
+                <label>Finished <input name="finished" type="date" /></label>
+                <button>Add book</button>
+                <p>{message}</p>
+            </form>
+        </>
     )
 }
 
