@@ -6,6 +6,7 @@ import AuthForm from "./components/AuthForm"
 import Home from "./pages/Home"
 import Library from "./pages/Library"
 import Settings from "./pages/Settings"
+import Book from "./pages/Book"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -34,6 +35,7 @@ function App() {
           <Route path="/" element={<Home email={session.user.email} />} />
           <Route path="/library" element={<Library />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/books/:id" element={<Book />} />
         </Routes>
       </main>
     </BrowserRouter>
