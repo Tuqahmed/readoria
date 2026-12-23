@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
+import { Link } from "react-router"
 
 function Series() {
     const [series, setSeries] = useState([])
@@ -36,7 +37,7 @@ function Series() {
             <ul>
                 {series.map((s) => (
                     <li key={s.id}>
-                        <strong>{s.title}</strong> {s.author} ·  {s.total_books ?? "?"} books
+                        <Link to={`/series/${s.id}`}><strong>{s.title}</strong></Link> {s.author} ·  {s.total_books ?? "?"} books
                     </li>
                 ))}
             </ul>

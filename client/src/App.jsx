@@ -8,6 +8,7 @@ import Library from "./pages/Library"
 import Settings from "./pages/Settings"
 import Book from "./pages/Book"
 import Series from "./pages/Series"
+import SeriesDetail from "./pages/SeriesDetail"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -39,6 +40,7 @@ function App() {
           <Route path="/settings" element={<Settings />} />
           <Route path="/books/:id" element={<Book />} />
           <Route path="/series" element={<Series />} />
+          <Route path="/series/:id" element={<SeriesDetail />} />
         </Routes>
       </main>
     </BrowserRouter>
