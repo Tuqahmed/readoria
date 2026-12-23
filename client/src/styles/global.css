@@ -1,0 +1,92 @@
+:root {
+  --primary: #682C3A;
+  --background: #F6F0E7;
+  --surface: #FFFCF7;
+  --text: #33272A;
+  --muted: #897C75;
+  --border: #E6DCD0;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--primary);
+}
+
+nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 248px;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+nav a,
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+nav a:hover,
+nav button:hover {
+  background: var(--background);
+}
+
+nav a.active {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+nav button {
+  margin-top: auto;
+}
+
+nav ~ main {
+  margin-left: 248px;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  nav {
+    inset: auto 0 0;
+    width: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 8px;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  nav button {
+    margin-top: 0;
+  }
+
+  nav ~ main {
+    margin-left: 0;
+    padding-bottom: 80px;
+  }
+}

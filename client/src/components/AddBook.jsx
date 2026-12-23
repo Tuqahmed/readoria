@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase } from "./supabase";
+import { supabase } from "../supabase";
 import BookSearch from "./BookSearch";
 
 const spiceLabels = ["No Spice", "Mild", "A Little Heat", "Moderate", "Spicy", "Very Spicy"]
@@ -13,6 +13,17 @@ function AddBook({ onAdded }) {
         e.preventDefault()
         const form = e.target
         const values = Object.fromEntries(new FormData(form))
+
+        let coverUrl = picked?.cover || null
+        const file = values.coverFile
+
+        if (file.size > 0) {
+            const { data: { user } } = await supabase.auth.getUser()
+            const path = `${user.id}/${crypto.randomUUID()}`
+            const { error: uploadError } = await supabase.storage.from("covers").upload(path, file)
+            if (uploadError) return setMessage(uploadError.message)
+            coverUrl = supabase.storage.from("covers").getPublicUrl(path).data.publicUrl
+        }
 
         const { data: book, error } = await supabase.from("books")
             .insert({ title: values.title, author: values.author, page_count: values.pages || null, cover_url: picked?.cover || null })
@@ -71,6 +82,7 @@ function AddBook({ onAdded }) {
                 </select>
                 <label>Started <input name="started" type="date" /></label>
                 <label>Finished <input name="finished" type="date" /></label>
+                <label>My own cover <input name="coverFile" type="file" accept="image/*" /></label>
                 <button>Add book</button>
                 <p>{message}</p>
             </form>

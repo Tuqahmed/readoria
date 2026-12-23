@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
+import { BrowserRouter, Routes, Route, NavLink } from "react-router"
+import { House, Library as LibraryIcon, LogOut } from "lucide-react"
 import { supabase } from "./supabase"
-import AuthForm from "./AuthForm"
-import AddBook from "./AddBook"
-import BookList from "./BookList"
+import AuthForm from "./components/AuthForm"
+import Home from "./pages/Home"
+import Library from "./pages/Library"
 
 function App() {
   const [session, setSession] = useState(null)
-  const [refresh, setRefresh] = useState(0)
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange(
@@ -15,20 +16,24 @@ function App() {
     return () => data.subscription.unsubscribe()
   }, [])
 
+  if (!session) return <main><h1>Readoria</h1><AuthForm /></main>
+
   return (
-    <main>
-      <h1>Readoria</h1>
-      {session ? (
-        <>
-          <p>Welcome, {session.user.email}</p>
-          <AddBook onAdded={() => setRefresh((n) => n + 1)} />
-          <BookList refresh={refresh} />
-          <button onClick={() => supabase.auth.signOut()}>Log out</button>
-        </>
-      ) : (
-        <AuthForm />
-      )}
-    </main>
+    <BrowserRouter>
+      <nav>
+        <NavLink to="/"><House size={18} /> Home</NavLink>
+        <NavLink to="/library"><LibraryIcon size={18} /> My Library</NavLink>
+        <button onClick={() => supabase.auth.signOut()}>
+          <LogOut size={18} /> Log out
+        </button>
+      </nav>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home email={session.user.email} />} />
+          <Route path="/library" element={<Library />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
