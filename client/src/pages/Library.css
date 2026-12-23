@@ -22,3 +22,10 @@
   background: var(--surface);
   border: 1px solid var(--border);
 }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}

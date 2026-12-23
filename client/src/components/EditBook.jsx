@@ -15,7 +15,7 @@ function EditBook({ book, onSaved }) {
 
         let coverUrl = book.coverUrl
 
-        if (v.coverUrl.size > 0) {
+        if (v.coverFile?.size > 0) {
             const { data: { user } } = await supabase.auth.getUser()
             const path = `${user.id}/${crypto.randomUUID()}`
             const { error: uploadError } = await supabase.storage.from("covers").upload(path, v.coverFile)

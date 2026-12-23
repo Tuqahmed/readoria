@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router"
 import { supabase } from "../supabase";
 import EditBook from "../components/EditBook";
+import Labels from "../components/Labels";
 
 function Book() {
     const { id } = useParams()
@@ -39,6 +40,8 @@ function Book() {
                 </>
             )}
             <EditBook book={book} onSaved={() => setRefresh((n) => n + 1)} />
+            <Labels bookId={book.id} title="Tags" table="tags" joinTable="book_tags" column="tag_id" />
+            <Labels bookId={book.id} title="Tropes" table="tropes" joinTable="book_tropes" column="trope_id" />
         </>
     )
 }
