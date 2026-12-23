@@ -42,6 +42,7 @@ function Book() {
             )}
             <EditBook book={book} onSaved={() => setRefresh((n) => n + 1)} />
             <BookDetails book={book} />
+            <Labels bookId={book.id} title="Genres" table="genres" joinTable="book_genres" column="genre_id" />
             <Labels bookId={book.id} title="Tags" table="tags" joinTable="book_tags" column="tag_id" />
             <Labels bookId={book.id} title="Tropes" table="tropes" joinTable="book_tropes" column="trope_id" />
             <Labels bookId={book.id} title="Collections" table="shelves" joinTable="shelf_books" column="shelf_id" />

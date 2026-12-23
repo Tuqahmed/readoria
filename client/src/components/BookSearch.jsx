@@ -9,26 +9,36 @@ function BookSearch({ onPick }) {
         setMessage("Searching...")
         try {
             const params = new URLSearchParams({
-                q: query,
-                limit: 5,
-                fields: "key,title,author_name,cover_i,number_of_pages_median"
+                q: query, maxResults: 5, key: import.meta.env.VITE_GOOGLE_BOOKS_KEY
             })
-            const res = await fetch("https://openlibrary.org/search.json?" + params)
+            const res = await fetch("https://www.googleapis.com/books/v1/volumes?" + params)
+            if (!res.ok) throw new Error()
             const data = await res.json()
-            setResults(data.docs)
-            setMessage(data.docs.length ? "" : "No books found")
+            setResults(data.items ?? [])
+            setMessage(data.items ? "" : "No books found")
         } catch {
             setMessage("Search failed. Try again.")
         }
     }
 
-    function pick(book) {
+    function pick(item) {
+        const info = item.volumeInfo
+        const date = info.publishedDate ?? ""
         onPick({
-            key: book.key,
-            title: book.title,
-            author: book.author_name?.join(", ") ?? "",
-            pages: book.number_of_pages_median ?? "",
-            cover: book.cover_i ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg` : ""
+            key: item.id,
+            title: info.title,
+            author: info.authors?.join(", ") ?? "",
+            pages: info.pageCount || "",
+            cover: info.imageLinks?.thumbnail?.replace("http:", "https:") ?? "",
+            genres: info.categories ?? [],
+            details: {
+                subtitle: info.subtitle,
+                publisher: info.publisher,
+                publication_date: date.length === 10 ? date : null,
+                isbn: info.industryIdentifiers?.find((i) => i.type === "ISBN_13")?.identifier,
+                language: info.language,
+                description: info.description
+            }
         })
         setResults([])
     }
@@ -39,8 +49,8 @@ function BookSearch({ onPick }) {
             <button>Search</button>
             <p>{message}</p>
             {results.map((book) => (
-                <button type="button" key={book.key} onClick={() => pick(book)}>
-                    {book.title} - {book.author_name?.[0]}
+                <button type="button" key={book.id} onClick={() => pick(book)}>
+                    {book.volumeInfo.title} - {book.volumeInfo.authors?.[0]}
                 </button>
             ))}
         </form>

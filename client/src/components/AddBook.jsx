@@ -26,7 +26,7 @@ function AddBook({ onAdded }) {
         }
 
         const { data: book, error } = await supabase.from("books")
-            .insert({ title: values.title, author: values.author, page_count: values.pages || null, cover_url: picked?.cover || null })
+            .insert({ title: values.title, author: values.author, page_count: values.pages || null, cover_url: picked?.cover || null, ...picked?.details })
             .select().single()
         if (error) return setMessage(error.message)
 
@@ -49,6 +49,18 @@ function AddBook({ onAdded }) {
                 finished_on: values.finished || null
             })
             if (readError) return setMessage("Book saved, but not dates: " + readError.message)
+        }
+
+        const { data: existing } = await supabase.from("genres").select("*")
+        for (const name of picked?.genres ?? []) {
+            let genre = existing?.find((g) => g.name.toLowerCase() === name.toLowerCase())
+            if (!genre) {
+                const { data } = await supabase.from("genres").insert({ name }).select().single()
+                genre = data
+            }
+            if (genre) {
+                await supabase.from("book_genres").upsert({ book_id: book.id, genre_id: genre.id })
+            }
         }
 
         setMessage("Book added!")
