@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
 
-function Sessions({ bookId, onSaved }) {
+function Sessions({ bookId, onSaved, total, current }) {
     const [sessions, setSessions] = useState([])
     const [refresh, setRefresh] = useState(0)
 
@@ -35,9 +35,28 @@ function Sessions({ bookId, onSaved }) {
         setRefresh((n) => n + 1)
     }
 
+    const pagesOf = (list) => list.reduce((sum, s) => sum + s.end_page - s.start_page, 0)
+
+    const timed = sessions.filter((s) => s.minutes)
+    const minutes = timed.reduce((sum, s) => sum + s.minutes, 0)
+    const speed = minutes ? Math.round((pagesOf(timed) / minutes) * 60) : null
+
+    const first = sessions.at(-1)?.read_on
+    const days = first ? Math.max(1, Math.floor((Date.now() - new Date(first)) / 86400000) + 1) : 0
+    const perDay = days ? pagesOf(sessions) / days : 0
+
+    let finish = null
+    if (total && current < total && perDay > 0) {
+        const date = new Date()
+        date.setDate(date.getDate() + Math.ceil((total - current) / perDay))
+        finish = date.toLocaleDateString()
+    }
+
     return (
         <form onSubmit={add}>
             <h2>Reading sessions</h2>
+            {speed !== null && <p>Speed: {speed} pages per hour</p>}
+            {finish && <p>Estimated finish: {finish}</p>}
             <input name="date" type="date" aria-label="Date" />
             <input name="start" type="number" min="0" placeholder="Start page" required />
             <input name="end" type="number" min="0" placeholder="End page" required />
