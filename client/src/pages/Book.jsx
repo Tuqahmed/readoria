@@ -6,6 +6,7 @@ import Labels from "../components/Labels";
 import BookDetails from "../components/BookDetails";
 import Sessions from "../components/Sessions";
 import History from "../components/History";
+import Review from "../components/Review";
 
 function Book() {
     const { id } = useParams()
@@ -51,6 +52,7 @@ function Book() {
             <Sessions bookId={book.id} onSaved={() => setRefresh((n) => n + 1)}
                 total={book.page_count} current={current} />
             <History bookId={book.id} />
+            <Review book={book} />
         </>
     )
 }

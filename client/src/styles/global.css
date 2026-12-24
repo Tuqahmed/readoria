@@ -140,3 +140,12 @@ nav ~ main {
     padding-bottom: 80px;
   }
 }
+
+textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
