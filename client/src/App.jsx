@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { BrowserRouter, Routes, Route, NavLink } from "react-router"
-import { House, Library as LibraryIcon, LogOut, Settings as SettingsIcon, BookCopy, BookMarked, Quote, Target } from "lucide-react"
+import { House, Library as LibraryIcon, LogOut, Settings as SettingsIcon, BookCopy, BookMarked, Quote, Target, ListChecks } from "lucide-react"
 import { supabase } from "./supabase"
 import AuthForm from "./components/AuthForm"
 import Home from "./pages/Home"
@@ -12,6 +12,7 @@ import SeriesDetail from "./pages/SeriesDetail"
 import Bookshelf from "./pages/Bookshelf"
 import Quotes from "./pages/Quotes"
 import Goals from "./pages/Goals"
+import Lists from "./pages/Lists"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -34,6 +35,7 @@ function App() {
         <NavLink to="/bookshelf"><BookMarked size={18} /> My Bookshelf</NavLink>
         <NavLink to="/quotes"><Quote size={18} /> Quotes</NavLink>
         <NavLink to="/goals"><Target size={18} /> Goals</NavLink>
+        <NavLink to="/lists"><ListChecks size={18} /> Reading Lists</NavLink>
         <NavLink to="/settings"><SettingsIcon size={18} /> Settings</NavLink>
         <button onClick={() => supabase.auth.signOut()}>
           <LogOut size={18} /> Log out
@@ -50,6 +52,7 @@ function App() {
           <Route path="/bookshelf" element={<Bookshelf />} />
           <Route path="/quotes" element={<Quotes />} />
           <Route path="/goals" element={<Goals />} />
+          <Route path="/lists" element={<Lists />} />
         </Routes>
       </main>
     </BrowserRouter>

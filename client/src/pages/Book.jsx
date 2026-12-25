@@ -49,6 +49,7 @@ function Book() {
             <Labels bookId={book.id} title="Tags" table="tags" joinTable="book_tags" column="tag_id" />
             <Labels bookId={book.id} title="Tropes" table="tropes" joinTable="book_tropes" column="trope_id" />
             <Labels bookId={book.id} title="Collections" table="shelves" joinTable="shelf_books" column="shelf_id" />
+            <Labels bookId={book.id} title="Reading Lists" table="lists" joinTable="list_books" column="list_id" />
             <Sessions bookId={book.id} onSaved={() => setRefresh((n) => n + 1)}
                 total={book.page_count} current={current} />
             <History bookId={book.id} />
