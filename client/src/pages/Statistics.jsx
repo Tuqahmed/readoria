@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
 import { supabase } from "../supabase";
+import Achievements from "../components/Achievements";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -74,6 +75,7 @@ function Statistics() {
                     </ResponsiveContainer>
                 </section>
             ))}
+            <Achievements />
         </>
     )
 }
