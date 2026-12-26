@@ -22,3 +22,25 @@
 .collage img {
     width: 90px;
 }
+
+.print-all {
+    display: none;
+}
+
+@media print {
+    nav, select, button, section.slide {
+        display: none !important;
+    }
+
+    nav ~ main {
+        margin: 0;
+    }
+
+    .print-all {
+        display: block;
+    }
+
+    .print-all .slide {
+        break-after: page;
+    }
+}
