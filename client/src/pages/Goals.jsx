@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
+import MonthlyGoal from "../components/MonthlyGoal";
+import Challenges from "../components/Challenges";
 
 function Goals() {
     const [year, setYear] = useState(new Date().getFullYear())
@@ -58,6 +60,8 @@ function Goals() {
                 ))}
                 <button>Save goals</button>
             </form>
+            <MonthlyGoal />
+            <Challenges />
         </>
     )
 }
