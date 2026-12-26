@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { BrowserRouter, Routes, Route, NavLink } from "react-router"
-import { House, Library as LibraryIcon, LogOut, Settings as SettingsIcon, BookCopy, BookMarked, Quote, Target, ListChecks, CalendarDays, NotebookPen, ChartColumn } from "lucide-react"
+import { House, Library as LibraryIcon, LogOut, Settings as SettingsIcon, BookCopy, BookMarked, Quote, Target, ListChecks, CalendarDays, NotebookPen, ChartColumn, Sparkles } from "lucide-react"
 import { supabase } from "./supabase"
 import AuthForm from "./components/AuthForm"
 import Home from "./pages/Home"
@@ -17,6 +17,7 @@ import Calendar from "./pages/Calendar"
 import Journal from "./pages/Journal"
 import JournalEntry from "./pages/JournalEntry"
 import Statistics from "./pages/Statistics"
+import Wrapped from "./pages/Wrapped"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -43,6 +44,7 @@ function App() {
         <NavLink to="/calendar"><CalendarDays size={18} /> Calendar</NavLink>
         <NavLink to="/journal"><NotebookPen size={18} /> My Journal</NavLink>
         <NavLink to="/statistics"><ChartColumn size={18} /> Statistics</NavLink>
+        <NavLink to="/wrapped"><Sparkles size={18} /> Wrapped</NavLink>
         <NavLink to="/settings"><SettingsIcon size={18} /> Settings</NavLink>
         <button onClick={() => supabase.auth.signOut()}>
           <LogOut size={18} /> Log out
@@ -64,6 +66,7 @@ function App() {
           <Route path="/journal" element={<Journal />} />
           <Route path="/journal/:id" element={<JournalEntry />} />
           <Route path="/statistics" element={<Statistics />} />
+          <Route path="/wrapped" element={<Wrapped />} />
         </Routes>
       </main>
     </BrowserRouter>
