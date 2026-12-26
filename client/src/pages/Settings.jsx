@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { applyTheme, getTheme } from "../theme";
+import Export from "../components/Export";
 
 function Settings() {
     const [theme, setTheme] = useState(getTheme)
@@ -20,6 +21,7 @@ function Settings() {
                     <option value="system">System</option>
                 </select>
             </label>
+            <Export />
         </>
     )
 }
