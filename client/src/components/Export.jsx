@@ -4,7 +4,7 @@ import { supabase } from "../supabase";
 
 const tables = ["books", "user_books", "reading_instances", "reading_sessions", "tags", "book_tags",
     "tropes", "book_tropes", "genres", "book_genres", "shelves", "shelf_books", "lists", "list_books",
-    "series", "series_books", "quotes", "goals", "journal_entries"]
+    "series", "series_books", "quotes", "goals", "journal_entries", "monthly_goals", "challenges"]
 
 async function getAll(table) {
     const rows = []
@@ -56,11 +56,27 @@ function Export() {
         download("readoria-library.csv", [columns.join(","), ...lines].join("\n"))
     })
 
+    const restore = (e) => {
+        const file = e.target.files[0]
+        if (!file || !window.confirm("Restore this backup? Matching records will be overwritten.")) return
+        run(async () => {
+            const data = JSON.parse(await file.text())
+            const { data: { user } } = await supabase.auth.getUser()
+            for (const table of tables) {
+                const rows = (data[table] ?? []).map((row) => ({ ...row, user_id: user.id }))
+                if (rows.length === 0) continue
+                const { error } = await supabase.from(table).upsert(rows)
+                if (error) throw error
+            }
+        })
+    }
+
     return (
         <section>
             <h2>Export</h2>
             <button onClick={backup}><Download size={16} /> Full backup (JSON)</button>
             <button onClick={csv}><Download size={16} /> Library (CSV)</button>
+            <label>Restore backup <input type="file" accept=".json" onChange={restore} /></label>
             <p>{message}</p>
         </section>
     )
