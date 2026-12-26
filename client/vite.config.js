@@ -20,6 +20,20 @@ export default defineConfig({
           { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
           { src: "/icon-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
+      },
+      workbox: {
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.hostname.endsWith(".supabase.co") && url.pathname.startsWith("/rest/"),
+            handler: "NetworkFirst",
+            options: { cacheName: "library-data", networkTimeoutSeconds: 5 }
+          },
+          {
+            urlPattern: ({ request }) => request.destination === "image",
+            handler: "CacheFirst",
+            options: { cacheName: "covers", expiration: { maxEntries: 500 } }
+          }
+        ]
       }
     })
   ],

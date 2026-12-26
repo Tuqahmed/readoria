@@ -37,7 +37,12 @@ function Nav() {
             </button>
             <div className={open ? "more-links open" : "more-links"} onClick={() => setOpen(false)}>
                 {more.map(toLink)}
-                <button onClick={() => supabase.auth.signOut()}><LogOut size={18} /> Log out</button>
+                <button onClick={async () => {
+                    await supabase.auth.signOut()
+                    await caches.delete("library-data")
+                }}>
+                    <LogOut size={18} /> Log out
+                </button>
             </div>
         </nav>
     )
