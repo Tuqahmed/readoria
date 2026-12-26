@@ -15,6 +15,7 @@ import Goals from "./pages/Goals"
 import Lists from "./pages/Lists"
 import Calendar from "./pages/Calendar"
 import Journal from "./pages/Journal"
+import JournalEntry from "./pages/JournalEntry"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -59,6 +60,7 @@ function App() {
           <Route path="/lists" element={<Lists />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/journal" element={<Journal />} />
+          <Route path="/journal/:id" element={<JournalEntry />} />
         </Routes>
       </main>
     </BrowserRouter>

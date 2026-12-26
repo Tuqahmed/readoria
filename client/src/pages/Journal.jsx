@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Pi, Pin, Trash2 } from "lucide-react"
+import { Pin, Trash2 } from "lucide-react"
 import { supabase } from "../supabase";
+import { Link } from "react-router"
 
 const types = ["daily", "monthly reflection", "reading update", "memory", "annual reflection"]
 
@@ -65,7 +66,8 @@ function Journal() {
                 <article key={x.id}>
                     <h2>{x.title || x.entry_type}</h2>
                     <p>{x.entry_date} {x.mood && `· ${x.mood}`} {x.books && `· ${x.books.title}`}</p>
-                    <p style={{whiteSpace: "pre-wrap" }}>{x.content}</p>
+                    <p>{new DOMParser().parseFromString(x.content.replaceAll("</", " </"), "text/html").body.textContent.slice(0, 200)}</p>
+                    <Link to={`/journal/${x.id}`}>Edit</Link>{" "}
                     <button onClick={() => run(supabase.from("journal_entries").update({ pinned: !x.pinned }).eq("id", x.id))}>
                         <Pin size={16} /> {x.pinned ? "Unpin" : "Pin"}
                     </button>{" "}

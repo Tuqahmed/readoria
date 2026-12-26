@@ -155,3 +155,12 @@ textarea {
   font-style: italic;
   font-size: 1.4rem;
 }
+
+.editor .tiptap {
+  min-height: 250px;
+  margin-top: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
