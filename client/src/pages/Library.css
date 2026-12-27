@@ -29,3 +29,9 @@
     gap: 12px;
     margin-bottom: 24px;
 }
+
+.shelf select { width: 100%; }
+.rows { list-style: none; }
+.rows li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border);}
+.rows img .rows .no-cover { width: 70px; }
+.skeleton { aspect-ratio: 2 / 3; background: var(--border); border-radius: 4px; }

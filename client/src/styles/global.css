@@ -216,3 +216,9 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+main img {
+  max-width: 180px;
+  max-height: 270px;
+  object-fit: contain;
+}
