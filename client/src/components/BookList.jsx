@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router"
+import { Link, useSearchParams } from "react-router"
 import { Star, Flame } from "lucide-react"
 import { supabase } from "../supabase";
 
 function BookList({ refresh }) {
     const [books, setBooks] = useState([])
     const [query, setQuery] = useState("")
-    const [status, setStatus] = useState("")
+    const [params] = useSearchParams()
+    const [status, setStatus] = useState(params.get("status") ?? "")
     const [sort, setSort] = useState("added")
 
     useEffect(() => {

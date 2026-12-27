@@ -1,0 +1,42 @@
+.stats, .reading {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.reading { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.card {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 200ms;
+}
+
+.card:hover { transform: translateY(-2px); }
+
+.stats strong {
+    display: block;
+    font: 600 2.2rem "Cormorant Garamond", serif;
+    color: var(--primary);
+}
+
+.current { display: flex; gap: 16px; }
+.current img { width: 90px; object-fit: contain; }
+.covers { display: flex; gap: 4px; margin-top: 8px; }
+.covers img { width: 32px; }
+
+.card svg { color: var(--plum); }
+
+.ring {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) calc(var(--p) * 1%), var(--border) 0);
+    mask: radial-gradient(circle, transparent 8px, #000 9px);
+}
