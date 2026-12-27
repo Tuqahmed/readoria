@@ -1,0 +1,6 @@
+.hero { display: flex; flex-wrap: wrap; gap: 32px; margin-bottom: 24px; }
+.hero > img { width: 220px; max-width: 220px; max-height: 330px; align-self: flex-start; }
+.hero > div:last-child { flex: 1; min-width: 240px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; color: var(--plum); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chips span { padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; }
