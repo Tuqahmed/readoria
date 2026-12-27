@@ -63,7 +63,7 @@ function EditBook({ book, onSaved }) {
             <label>Spice (0-5) <input name="spice" type="number" min="0" max="5" defaultValue={copy?.spice_rating ?? ""} /></label>
             <label>New cover <input name="coverFile" type="file" accept="image/*" /></label>
             <button>Save changes</button>
-            <button type="button" onClick={remove}>Delete book</button>
+            <button className="danger" type="button" onClick={remove}>Delete book</button>
             <p>{message}</p>
         </form>
     )

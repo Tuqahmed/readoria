@@ -33,7 +33,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Nav />
+      <Nav email={session.user.email} />
 
       <main>
         <Routes>
