@@ -18,6 +18,7 @@ import JournalEntry from "./pages/JournalEntry"
 import Statistics from "./pages/Statistics"
 import Wrapped from "./pages/Wrapped"
 import Nav from "./components/Nav"
+import Toaster from "./components/Toaster"
 
 function App() {
   const [session, setSession] = useState(null)
@@ -34,6 +35,7 @@ function App() {
   return (
     <BrowserRouter>
       <Nav email={session.user.email} />
+      <Toaster />
 
       <main>
         <Routes>

@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { Suspense } from "react";
 import { supabase } from "../supabase";
+import { toast } from "../toast";
 
 const fields = [
     ["subtitle", "Subtitle"],
@@ -14,8 +13,6 @@ const fields = [
 ]
 
 function BookDetails({ book }) {
-    const [message, setMessage] = useState("")
-
     async function save(e) {
         e.preventDefault()
         const v = Object.fromEntries(new FormData(e.target))
@@ -25,7 +22,9 @@ function BookDetails({ book }) {
         const second = await supabase.from("user_books")
             .update({ notes: v.notes, favorite: v.favorite === "on" })
             .eq("book_id", book.id)
-        setMessage(first.error?.message || second.error?.message || "Saved!")
+        const error = first.error || second.error
+        if (error) return toast(error.message, "error")
+        toast("Details saved")
     }
 
     return (
@@ -36,7 +35,6 @@ function BookDetails({ book }) {
             ))}
             <label>My notes <textarea name="notes" defaultValue={book.user_books?.notes ?? ""} /></label>
             <button>Save details</button>
-            <p>{message}</p>
         </form>
     )
 }

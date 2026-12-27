@@ -1,11 +1,10 @@
-import { useState } from "react";
 import { useNavigate } from "react-router"
 import { supabase } from "../supabase";
+import { toast } from "../toast";
 
 const statuses = ["want_to_read", "currently_reading", "read", "dnf", "on_hold"]
 
 function EditBook({ book, onSaved }) {
-    const [message, setMessage] = useState("")
     const navigate = useNavigate()
     const copy = book.user_books
 
@@ -19,14 +18,14 @@ function EditBook({ book, onSaved }) {
             const { data: { user } } = await supabase.auth.getUser()
             const path = `${user.id}/${crypto.randomUUID()}`
             const { error: uploadError } = await supabase.storage.from("covers").upload(path, v.coverFile)
-            if (uploadError) return setMessage(uploadError.message)
+            if (uploadError) return toast(uploadError.message, "error")
             coverUrl = supabase.storage.from("covers").getPublicUrl(path).data.publicUrl
         }
 
         const { error } = await supabase.from("books")
             .update({ title: v.title, author: v.author, page_count: v.pages || null, cover_url: coverUrl })
             .eq("id", book.id)
-        if (error) return setMessage(error.message)
+        if (error) return toast(error.message, "error")
 
         const { error: copyError } = await supabase.from("user_books")
             .update({
@@ -36,18 +35,21 @@ function EditBook({ book, onSaved }) {
                 spice_rating: v.spice || null,
             })
             .eq("book_id", book.id)
-        if (copyError) return setMessage(copyError.message)
+        if (copyError) return toast(copyError.message, "error")
         
         e.target.coverFile.value = ""
-        setMessage("saved!")
+        toast("Changes saved")
         onSaved()
     }
 
     async function remove(e) {
         if (!window.confirm(`Delete "${book.title}"?`)) return
         const { error } = await supabase.from("books").delete().eq("id", book.id)
-        if (error) setMessage(error.message)
-        else navigate("/library")
+        if (error) toast(error.message, "error")
+        else {
+            toast("Book deleted")
+            navigate("/library")
+        }
     }
 
     return (
@@ -64,7 +66,6 @@ function EditBook({ book, onSaved }) {
             <label>New cover <input name="coverFile" type="file" accept="image/*" /></label>
             <button>Save changes</button>
             <button className="danger" type="button" onClick={remove}>Delete book</button>
-            <p>{message}</p>
         </form>
     )
 }

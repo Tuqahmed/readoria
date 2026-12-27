@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { supabase } from "../supabase";
+import { toast } from "../toast";
 
 function Review({ book }) {
-    const [message, setMessage] = useState("")
     const copy = book.user_books
 
     async function save(e) {
@@ -16,7 +15,8 @@ function Review({ book }) {
             worst_parts: v.worst,
             reviewed_on: v.date || null
         }).eq("book_id", book.id)
-        setMessage(error ? error.message : "Review saved!")
+        if (error) return toast(error.message, "error")
+        toast("Review saved")
     }
 
     return (
@@ -29,7 +29,6 @@ function Review({ book }) {
             <input name="worst" placeholder="Worst parts" defaultValue={copy?.worst_parts ?? ""} />
             <label>Review date <input name="date" type="date" defaultValue={copy?.reviewed_on ?? ""} /></label>
             <button>Save review</button>
-            <p>{message}</p>
         </form>
     )
 }

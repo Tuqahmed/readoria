@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { supabase } from "../supabase";
 import BookSearch from "./BookSearch";
+import { toast } from "../toast";
 
 const spiceLabels = ["No Spice", "Mild", "A Little Heat", "Moderate", "Spicy", "Very Spicy"]
 const stars = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
 
 function AddBook({ onAdded }) {
-    const [message, setMessage] = useState("")
     const [picked, setPicked] = useState(null)
 
     async function handleSubmit(e) {
@@ -21,14 +21,14 @@ function AddBook({ onAdded }) {
             const { data: { user } } = await supabase.auth.getUser()
             const path = `${user.id}/${crypto.randomUUID()}`
             const { error: uploadError } = await supabase.storage.from("covers").upload(path, file)
-            if (uploadError) return setMessage(uploadError.message)
+            if (uploadError) return toast(uploadError.message, "error")
             coverUrl = supabase.storage.from("covers").getPublicUrl(path).data.publicUrl
         }
 
         const { data: book, error } = await supabase.from("books")
             .insert({ title: values.title, author: values.author, page_count: values.pages || null, cover_url: picked?.cover || null, ...picked?.details })
             .select().single()
-        if (error) return setMessage(error.message)
+        if (error) return toast(error.message, "error")
 
         const { error: copyError } = await supabase.from("user_books").insert({
             book_id: book.id,
@@ -39,7 +39,7 @@ function AddBook({ onAdded }) {
         })
         if (copyError) {
             await supabase.from("books").delete().eq("id", book.id)
-            return setMessage(copyError.message)
+            return toast(copyError.message, "error")
         }
 
         if (values.started || values.finished) {
@@ -48,7 +48,7 @@ function AddBook({ onAdded }) {
                 started_on: values.started || null,
                 finished_on: values.finished || null
             })
-            if (readError) return setMessage("Book saved, but not dates: " + readError.message)
+            if (readError) return toast("Book saved, but not dates: " + readError.message, "error")
         }
 
         const { data: existing } = await supabase.from("genres").select("*")
@@ -63,7 +63,7 @@ function AddBook({ onAdded }) {
             }
         }
 
-        setMessage("Book added!")
+        toast("Book added successfully")
         form.reset()
         setPicked(null)
         onAdded()
@@ -96,7 +96,6 @@ function AddBook({ onAdded }) {
                 <label>Finished <input name="finished" type="date" /></label>
                 <label>My own cover <input name="coverFile" type="file" accept="image/*" /></label>
                 <button>Add book</button>
-                <p>{message}</p>
             </form>
         </>
     )
