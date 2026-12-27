@@ -1,0 +1,22 @@
+.modal {
+    width: min(560px, calc(100vw - 32px));
+    max-height: 85vh;
+    box-sizing: border-box;
+    padding: 24px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.modal::backdrop { background: rgb(48 42 42 / 0.5); }
+
+.modal form { max-width: none; }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 { margin: 0 0 12px; }
